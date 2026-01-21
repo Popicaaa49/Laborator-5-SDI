@@ -1,0 +1,12 @@
+Analiza DFS (L05)
+
+Deficiente:
+- Datele sunt stocate doar in memorie si se pierd la repornire.
+- Master este un single point of failure, iar catalogul nu este persistent.
+- Detectia defectelor se face doar la operatii; nu exista heartbeats sau re-replicare.
+- Consistenta este slaba: nu exista versionare, quorum sau read-repair.
+
+Imbunatatiri propuse (2-3):
+1) Persistenta locala (WAL + snapshot) si reincarcare la pornire.
+2) Replicarea Master cu leader election (ex. Raft) si catalog persistent.
+3) Protocol de consistenta: quorum R/W, versionare, read-repair si re-replicare automata.
